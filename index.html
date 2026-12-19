@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safwan Khan — Full-stack Developer &amp; UI/UX Designer</title>
+<script>
+try {
+  if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+} catch {}
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&amp;display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+* { box-sizing:border-box }
+:root {
+  --base:#eaeaea; --ink:#111; --muted:#555; --line:rgba(17,17,17,.12);
+  --veil:radial-gradient(ellipse at center,#eaeaea88, #eaeaea22 60%);
+  --chip:#ffffff50; --accent:#ef5626;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --base:#0d0d0d; --ink:#f5f5f5; --muted:#a3a3a3; --line:rgba(255,255,255,.14);
+  --veil:radial-gradient(ellipse at center,#09090988,transparent 58%);
+  --chip:#ffffff09; --accent:#ff784e;
+}
+body { margin:0; background:var(--base); color:var(--ink); font:16px Arial,Helvetica,sans-serif }
+.hero {
+  position:relative; min-height:100vh; min-height:100dvh;
+  padding:clamp(18px,4vh,54px) clamp(20px,6vw,130px);
+  display:grid; grid-template-rows:auto 1fr auto; gap:24px;
+  isolation:isolate;
+}
+.ambient { position:absolute; inset:0; overflow:hidden; z-index:-1; pointer-events:none }
+video { width:100%; height:100%; object-fit:cover }
+[data-theme=dark] video { filter:invert(1) hue-rotate(180deg) contrast(1.1) brightness(.85) }
+[data-theme=dark] main { text-shadow:0 1px 6px #000b }
+.ambient::after { content:""; position:absolute; inset:0; background:linear-gradient(var(--base),transparent 20%),var(--veil) }
+main { align-self:center; min-width:0; text-align:center; text-wrap:balance; container-type:inline-size }
+.hello { justify-content:center }
+.bio { margin-inline:auto; color:var(--ink); text-shadow:0 0 8px var(--base) }
+header,.socials,.socials nav,button,a,.hello { display:flex; align-items:center }
+header { gap:10px; flex-wrap:wrap }
+img { width:69px; height:52px; object-fit:contain; margin:-6px 0 -6px -13px; filter:url(#ink) }
+[data-theme=dark] img { filter:url(#ink) invert(1) }
+button,a { justify-content:center; border-radius:100px; color:inherit; background:var(--chip);
+  border:1px solid var(--line); transition:transform .2s,border-color .2s }
+button,a { cursor:pointer; width:40px; height:40px; padding:0 }
+svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+.sun,[data-theme=dark] .moon { display:none }
+[data-theme=dark] .sun { display:block }
+.hello { margin:0 0 clamp(10px,1.6vh,18px); font-size:15px; line-height:1.4; letter-spacing:.015em }
+h1 {
+  margin:0 0 clamp(14px,2.2vh,26px);
+  font-family:inherit;
+  font-weight:400;
+  line-height:1.08;
+  font-size:min(8.5vw,13vh,156px);
+  font-size:min(10.5cqi,13vh,156px);
+  letter-spacing:-.045em; word-spacing:.035em; font-kerning:normal;
+}
+p { margin:0 }
+.bio { margin-top:clamp(14px,1.9vh,22px); font-size:15px; line-height:1.58; max-width:52ch }
+.socials nav { gap:6px }
+#copy { background:var(--ink); color:var(--base); width:auto; padding:0 15px; gap:8px; font:500 13px Arial,sans-serif }
+#copy svg { width:16px }
+output { position:fixed; z-index:3; bottom:24px; left:50%; transform:translateX(-50%); white-space:nowrap;
+  background:var(--ink); color:var(--base); padding:13px 20px; border-radius:30px; font-size:14px }
+output:empty { display:none }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+@media (hover:hover) {
+  button:hover,a:hover { transform:translateY(-3px); border-color:var(--muted) }
+  #copy:hover { box-shadow:0 5px 12px #0002 }
+}
+@media (max-width:759px), (max-aspect-ratio:3/4) {
+  .ambient { display:grid; place-items:center; background:var(--base) }
+  .ambient video {
+    height:min(100%,142vw);
+    mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);
+    -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);
+  }
+  .ambient::after { background:radial-gradient(ellipse 48vw 44vw,#eaeaea99, transparent 100%) }
+  [data-theme=dark] .ambient::after { background:radial-gradient(ellipse 48vw 44vw,#090909aa,transparent 100%) }
+  main { text-shadow:0 1px 5px var(--base) }
+}
+@media (max-width:759px) {
+  .socials { justify-content:center }
+}
+#theme { margin-left:auto }
+@media (min-width:540px) {
+  img { width:82px; height:61px; margin-left:-16px }
+  .hello { font-size:18px }
+  .bio { font-size:clamp(16px,1.3vw,20px) }
+  .socials nav { gap:12px }
+  button,a { width:46px; height:46px }
+  #copy { padding:0 22px; font-size:14px }
+}
+@media (min-width:760px) {
+  .hero { padding-inline:3vw; grid-template-rows:1fr auto 1fr }
+  header { align-self:start }
+  .socials { align-self:end; position:relative; width:46px; height:0 }
+  .socials nav { position:absolute; bottom:0; flex-direction:column; gap:clamp(6px,2vh,24px) }
+  .socials nav::before { content:""; width:1px; height:27vh; background:currentColor; margin-bottom:4vh }
+  .socials nav::after { content:""; position:absolute; top:0; width:6px; height:6px; border-radius:50%;
+    background:currentColor; box-shadow:0 27vh currentColor }
+  .socials nav a { background:transparent; border:0 }
+  .socials nav svg { width:26px; height:26px }
+  main { margin-inline:64px }
+  h1 { font-size:min(10.2cqi,13vh,156px) }
+}
+@media (min-width:760px) and (max-height:640px) {
+  .hero { padding-block:12px; gap:10px }
+  h1 { margin-bottom:12px }
+  .bio { margin-top:12px; font-size:15px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration:520ms;
+    animation-timing-function:cubic-bezier(.45,0,.25,1);
+  }
+  .theme-fallback :is(body,main,.bio,output) {
+    transition:background-color .5s, color .5s, text-shadow .5s;
+  }
+  .theme-fallback :is(video,img) { transition:filter .5s }
+  .theme-fallback :is(button,a) {
+    transition:transform .2s, color .5s, background-color .5s, border-color .5s;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  button,a { transition:none; transform:none!important }
+}
+/* Skill cards */
+.down { display:none }
+@media (min-width:760px) {
+  .down { display:flex; position:absolute; bottom:4vh; left:calc(50% - 23px) }
+}
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth } }
+#skills {
+  padding:clamp(50px,8vw,120px) 6vw;
+  background:var(--base);
+}
+#skills h2 {
+  font-family:inherit;
+  font-weight:400;
+  font-size:clamp(44px,6vw,96px);
+  line-height:1;
+  letter-spacing:-.055em; margin:0 auto clamp(28px,4vw,60px);
+}
+.skills { list-style:none; padding:0; display:grid; gap:16px; margin:auto }
+.skills,#skills h2 { max-width:480px }
+.skill {
+  position:relative; overflow:hidden; display:flex; flex-direction:column;
+  justify-content:space-between; min-height:clamp(360px,33vw,480px);
+  padding:clamp(24px,2.8vw,40px); background:#fff; color:#0e0e0e;
+  border:1px solid #9ca3af; font-family:"Cabinet Grotesk","Plus Jakarta Sans",Arial,sans-serif;
+}
+.skill::before {
+  content:""; position:absolute; inset:0 0 auto auto; width:128px; height:128px;
+  background:linear-gradient(to bottom left,#d4f5341a,transparent 72%);
+  pointer-events:none; opacity:0; transition:opacity .5s;
+}
+.skill-index { position:absolute; top:5%; right:5%; font:300 clamp(16px,1.7vw,24px) Arial,sans-serif }
+.skill-icon {
+  display:grid; place-items:center; width:clamp(64px,6vw,80px); aspect-ratio:1;
+  border-radius:50%; background:#d4f534; color:#0e0e0e99;
+  transition:color .5s,transform .5s;
+}
+.skill-icon svg { width:56%; height:56% }
+.skill h3 { margin:24px 0; font-size:clamp(24px,2.5vw,36px); letter-spacing:-.04em }
+.skill button {
+  display:block; background:none; border:none; width:auto; height:auto;
+  font:inherit; letter-spacing:inherit; color:#0e0e0ee6; transform:none; transition:color .5s;
+}
+.skill button::after { content:""; position:absolute; inset:0 }
+.skill button:focus-visible { outline:none }
+.skill button:focus-visible::after { outline:2px solid #0e0e0e; outline-offset:-5px }
+.skill p {
+  border-top:1px solid #0e0e0e1a; padding-top:clamp(16px,1.7vw,24px);
+  color:#0e0e0eb3; font-size:clamp(16px,1.25vw,18px); line-height:1.625;
+}
+.skill:is(:hover,:focus-within,.selected)::before { opacity:1 }
+.skill:is(:hover,:focus-within,.selected) .skill-icon { transform:scale(1.05); color:#0e0e0e }
+.skill:is(:hover,:focus-within,.selected) button { color:#0e0e0e }
+@media (min-width:768px) {
+  .skills,#skills h2 { max-width:1440px }
+  .skills {
+    grid-template-columns:repeat(3,1fr); grid-template-rows:auto auto auto;
+    min-height:clamp(360px,33vw,480px); gap:0 16px;
+  }
+  .skill { display:grid; grid-template-rows:subgrid; grid-row:span 3; align-items:center }
+  .skill p { align-self:stretch }
+}
+@media (prefers-reduced-motion:reduce) {
+  .skill::before,.skill .skill-icon,.skill button { transition:none }
+  .skill .skill-icon { transform:none!important }
+}
+/* Footer */
+.site-footer {
+  position:relative; background:#111; color:white;
+  font-family:"Cabinet Grotesk","Plus Jakarta Sans",Arial,sans-serif;
+  view-timeline-name:--footer;
+}
+.site-footer::before {
+  content:""; position:absolute; inset:auto 0 calc(100% - 1px);
+  height:clamp(26px,4.5vw,76px); background:#111;
+  clip-path:ellipse(58% 100% at 50% 100%); transform-origin:bottom;
+  pointer-events:none;
+}
+.footer-inner {
+  overflow:hidden; padding:clamp(40px,8vw,120px) 6vw 4vw;
+  display:flex; flex-direction:column; justify-content:space-between; gap:clamp(36px,10vw,64px);
+}
+.footer-row { display:flex; flex-direction:column; gap:clamp(32px,8vw,48px) }
+.site-footer h2 {
+  margin:0 0 24px; font:14px/1.4 ui-monospace,Consolas,monospace;
+  color:#aaa; letter-spacing:.16em; text-transform:uppercase;
+}
+.site-footer nav { display:flex; flex-direction:column; align-items:flex-start; gap:12px }
+.site-footer a {
+  width:fit-content; height:auto; border:0; background:none; border-radius:0;
+  color:inherit; text-decoration:none; font-size:clamp(25px,2.6vw,40px);
+  letter-spacing:-.04em; transition:transform .3s ease,color .3s ease;
+}
+.site-footer .contact-link { font-size:clamp(18px,1.7vw,26px); letter-spacing:-.02em }
+.site-footer a:is(:hover,:focus-visible) { color:#d4f534; transform:translateX(6px) }
+.wordmark {
+  overflow:hidden; white-space:nowrap;
+  font-size:15vw; line-height:1; font-weight:700; letter-spacing:-.07em;
+  text-align:center; opacity:.1; user-select:none;
+}
+@media (min-width:900px) {
+  .footer-inner { min-height:100svh }
+  .footer-row { flex-direction:row; justify-content:space-between }
+  .footer-contact { text-align:right }
+  .contact-link { margin-left:auto }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .wordmark span { display:inline-block }
+  .wordmark.waiting span { transform:translateY(110%) }
+  .wordmark.revealed span {
+    animation:letter-rise 950ms cubic-bezier(.19,1,.22,1) calc(var(--order) * 130ms) both;
+  }
+  @keyframes letter-rise {
+    from { transform:translateY(110%); opacity:0 }
+    to { transform:translateY(0); opacity:1 }
+  }
+  @supports (animation-timeline:view()) {
+    .site-footer::before, .footer-row {
+      animation:footer-rise 1s linear both;
+      animation-timeline:--footer;
+      animation-range:entry 0% entry 100%;
+    }
+    .site-footer::before { animation-name:curve-pull }
+    .footer-inner { overflow:clip }
+    .site-footer:focus-within .footer-row { animation:none }
+  }
+}
+@keyframes curve-pull { from { transform:scaleY(1) } to { transform:scaleY(.12) } }
+@keyframes footer-rise { from { transform:translateY(14svh) } to { transform:translateY(0) } }
+
+.intro[hidden], .intro { display:none }
+@media (prefers-reduced-motion:no-preference) {
+  .intro {
+    position:fixed; inset:0; z-index:100; display:grid; place-items:center;
+    background:#111111; color:#fff; overflow:hidden;
+  }
+  .intro svg {
+    position:absolute; inset:0; width:100%; height:100%;
+    fill:#111111; stroke:none;
+  }
+  .intro span {
+    position:relative; display:flex; align-items:center; gap:.32em;
+    font:400 clamp(3rem,7vw,4.5rem)/1.2 "Righteous",Arial,sans-serif;
+    letter-spacing:.05em; transition:opacity 350ms ease;
+    animation:hello-in 480ms cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes hello-in {
+    from { clip-path:inset(100% -24px 0); transform:translateY(.22em); opacity:0 }
+    to { clip-path:inset(-24px); transform:translateY(0); opacity:1 }
+  }
+  .intro span::before {
+    content:""; width:12px; height:12px; border-radius:50%;
+    background:#D4F534; box-shadow:0 0 12px #D4F534;
+    animation:pulse 900ms ease-in-out infinite alternate;
+  }
+  @keyframes pulse { from { opacity:.78; transform:scale(.9) } to { opacity:1; transform:scale(1.05) } }
+  /* The SVG alone paints the curtain during the lift. */
+  .intro[data-phase="exit"] { background:transparent }
+  .intro[data-phase="exit"] span { animation:none; opacity:0 }
+}
+</style>
+</head>
+<body>
+<div class="intro" aria-hidden="true" hidden>
+  <svg preserveAspectRatio="none"><path fill="#111111"/></svg>
+  <span>hello</span>
+</div>
+<script>
+{
+  const intro = document.querySelector('.intro');
+  const path = intro.querySelector('path');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const hold = 1400, duration = 1150;
+  let frame, start;
+
+  // Solve the x coordinate of cubic-bezier(.76, 0, .24, 1) before evaluating y.
+  function ease(x) {
+    if (x <= 0 || x >= 1) return x;
+    let low = 0, high = 1;
+    for (let i = 0; i < 24; i++) {
+      const t = (low + high) / 2;
+      const u = 1 - t;
+      const position = 3*u*u*t*.76 + 3*u*t*t*.24 + t*t*t;
+      if (position < x) low = t;
+      else high = t;
+    }
+    const t = (low + high) / 2;
+    return t*t*(3 - 2*t);
+  }
+
+  function draw(remaining) {
+    const w = window.innerWidth, h = window.innerHeight;
+    const edge = h * remaining, control = (h + 300) * remaining;
+    path.setAttribute('d', ['M0 0 L',w,' 0 L',w,' ',edge,' Q',w/2,' ',control,' 0 ',edge,' L0 0'].join(''));
+  }
+
+  function finish() {
+    intro.dataset.phase = 'done';
+    cancelAnimationFrame(frame);
+    preference.removeEventListener('change', finish);
+    intro.remove();
+    document.body.style.overflow = 'auto';
+  }
+
+  function animate(now) {
+    start ??= now;
+    const elapsed = now - start;
+    if (elapsed >= hold) {
+      if (intro.dataset.phase === 'enter') intro.dataset.phase = 'exit';
+      draw(1 - ease(Math.min(1, (elapsed - hold) / duration)));
+    }
+    if (elapsed >= hold + duration + 50) finish();
+    else frame = requestAnimationFrame(animate);
+  }
+
+  if (preference.matches) finish();
+  else {
+    intro.dataset.phase = 'enter';
+    document.body.style.overflow = 'hidden';
+    intro.hidden = false;
+    draw(1);
+    preference.addEventListener('change', finish);
+    frame = requestAnimationFrame(animate);
+  }
+}
+</script>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+  <filter id="ink" color-interpolation-filters="sRGB">
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 1 0"/>
+  </filter>
+</svg>
+<div class="hero" id="home">
+<div class="ambient"><video src="glassyObj.3c74f580.mp4" autoplay loop muted playsinline aria-hidden="true"></video></div>
+  <header>
+    <img src="SK logo.png" alt="SK">
+    <button id="theme" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>Copy Email</button>
+  </header>
+  <main id="about">
+  <p class="hello">Hi! I’m Safwan Khan</p>
+  <h1>Full-stack Developer<br>&amp; UI/UX Designer.</h1>
+  <p class="bio">I craft fast, scalable, and immersive digital experiences that merge creativity with engineering precision.</p>
+  </main>
+  <div class="socials">
+    <!-- Replace these three contact destinations. Copy Email uses the mailto address below. -->
+    <nav aria-label="Contact">
+      <a href="https://www.linkedin.com/in/your-username/" aria-label="LinkedIn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="4.5" cy="4.5" r="2.3"/><path d="M2.5 9h4v13h-4zM9 9h4v1.8C15 7.4 22 7.4 22 15v7h-4v-7c0-4-5-4-5 0v7H9Z"/></svg>
+      </a>
+      <a href="https://github.com/your-username" aria-label="GitHub" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.07-.67.07-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.48-2.44-.28-5-1.22-5-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.6 10.6 0 0 1 5.51 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.51.23 2.63.12 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.57 5.16-5.02 5.43.4.35.75 1.02.75 2.06v3c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>
+      </a>
+      <a id="email" href="mailto:safwan@example.com" aria-label="Email">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+      </a>
+    </nav>
+  </div>
+  <a class="down" href="#skills" aria-label="Scroll to technical skills">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+  </a>
+</div>
+<section id="skills" aria-labelledby="skills-title">
+  <h2 id="skills-title">Technical skills</h2>
+  <ul class="skills" aria-label="Technical skills">
+    <li class="skill">
+      <span class="skill-index" aria-hidden="true">01</span>
+      <span class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path id="snake" fill-rule="evenodd" d="M6.5 6V4Q6.5 1 12 1T17.5 4V8Q17.5 11.4 14 11.4H9Q5.3 11.4 5.3 15V17H4Q1 17 1 12T4 7.2H12V6ZM9 3a1 1 0 1 0 .01 0Z"/><use href="#snake" transform="rotate(180 12 12)"/></svg></span>
+      <h3><button type="button" aria-pressed="false">Python</button></h3>
+      <p>I build backend services, automate repetitive tasks, and connect AI models to web applications.</p>
+    </li>
+    <li class="skill">
+      <span class="skill-index" aria-hidden="true">02</span>
+      <span class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.4"><circle cx="12" cy="12" r="2" fill="currentColor"/><ellipse id="orbit" cx="12" cy="12" rx="11" ry="4.3"/><use href="#orbit" transform="rotate(60 12 12)"/><use href="#orbit" transform="rotate(120 12 12)"/></svg></span>
+      <h3><button type="button" aria-pressed="false">React.js</button></h3>
+      <p>I turn designs into responsive interfaces with reusable components and smooth interactions.</p>
+    </li>
+    <li class="skill">
+      <span class="skill-index" aria-hidden="true">03</span>
+      <span class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 22 6.5v11L12 23 2 17.5v-11Z"/><path d="M7 16V8l10 8V8"/></svg></span>
+      <h3><button type="button" aria-pressed="false">Node.js</button></h3>
+      <p>I build APIs that connect web apps to databases and keep data in sync across services.</p>
+    </li>
+  </ul>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-row">
+      <div>
+        <h2 id="footer-nav">Navigation</h2>
+        <nav aria-labelledby="footer-nav">
+          <a href="#home">Home</a>
+          <a href="#skills">Skills</a>
+          <a href="#about">About</a>
+        </nav>
+      </div>
+      <div class="footer-contact">
+        <h2>Connect</h2>
+        <a class="contact-link" href="mailto:safwan@example.com">safwan@example.com</a>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">SAFWAN</div>
+  </div>
+</footer>
+<output role="status"></output>
+<script>
+const skillCards = document.querySelectorAll('.skill');
+document.addEventListener('click', event => {
+  const target = event.target.closest('.skill');
+  for (const card of skillCards) {
+    const selected = card === target && !card.classList.contains('selected');
+    card.classList.toggle('selected', selected);
+    card.querySelector('button').setAttribute('aria-pressed', selected);
+  }
+});
+
+const root = document.documentElement;
+const toggle = document.querySelector('#theme');
+toggle.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+let dark = root.dataset.theme === 'dark';
+function applyTheme() {
+  root.dataset.theme = dark ? 'dark' : 'light';
+  toggle.setAttribute('aria-pressed', dark);
+  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+}
+toggle.onclick = () => {
+  dark = !dark;
+  if (!motion.matches && document.startViewTransition) {
+    document.startViewTransition(applyTheme);
+  } else {
+    root.classList.toggle('theme-fallback', !motion.matches);
+    applyTheme();
+  }
+};
+
+const video = document.querySelector('video');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+function syncMotion() {
+  video.autoplay = !motion.matches;
+  if (motion.matches) video.pause();
+  else video.play().catch(() => {});
+}
+motion.addEventListener('change', syncMotion);
+syncMotion();
+
+const wordmark = document.querySelector('.wordmark');
+if ('IntersectionObserver' in window && !motion.matches) {
+  wordmark.replaceChildren(...Array.from(wordmark.textContent, (letter, index) => {
+    const span = document.createElement('span');
+    span.textContent = letter;
+    span.style.setProperty('--order', index);
+    return span;
+  }));
+  wordmark.classList.add('waiting');
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= .25) {
+      wordmark.classList.replace('waiting', 'revealed');
+    } else if (!entry.isIntersecting) {
+      wordmark.classList.replace('revealed', 'waiting');
+    }
+  }, { threshold:[0, .25] });
+  observer.observe(wordmark);
+}
+
+const contactLink = document.querySelector('.contact-link');
+contactLink.href = document.querySelector('#email').href;
+contactLink.textContent = contactLink.href.slice(7);
+
+const toast = document.querySelector('output');
+let timeout;
+document.querySelector('#copy').onclick = async () => {
+  const address = document.querySelector('#email').href.slice(7);
+  try {
+    await navigator.clipboard.writeText(address);
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = address;
+    field.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.append(field);
+    field.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch {}
+    field.remove();
+    document.querySelector('#copy').focus();
+    if (!copied) return window.prompt('Copy this email address', address);
+  }
+  clearTimeout(timeout);
+  toast.textContent = 'Email copied to clipboard!';
+  timeout = setTimeout(() => toast.textContent = '', 2400);
+};
+</script>
+</body>
+</html>
